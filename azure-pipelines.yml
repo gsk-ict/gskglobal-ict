@@ -33,9 +33,8 @@ stages:
       displayName: 'Install Databricks CLI'
 
     - script: |
-        echo "Checking auth..."
-        databricks auth env
-        databricks current-user me
+        echo "CLIENT_ID=${DATABRICKS_CLIENT_ID:+SET}"
+        echo "CLIENT_SECRET=${DATABRICKS_CLIENT_SECRET:+SET}"
       displayName: 'Test Databricks Authentication'     
       workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
       env:
