@@ -21,6 +21,16 @@ stages:
 
     steps:
     - checkout: self
+    - script: |
+        echo "Current directory:"
+        pwd
+
+        echo "Files:"
+        ls -la
+
+        echo "Looking for databricks.yml..."
+        find . -name "databricks.yml"
+      displayName: "Debug Bundle Location"
 
     - script: |
         curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
