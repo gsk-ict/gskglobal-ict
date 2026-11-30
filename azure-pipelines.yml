@@ -37,7 +37,6 @@ stages:
       displayName: 'Install Databricks CLI'
 
     - script: |
-        cd bundle_ict
         databricks bundle validate -t uat
       displayName: 'Validate Bundle'
       workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
@@ -47,7 +46,6 @@ stages:
         DATABRICKS_CLIENT_SECRET: $(DATABRICKS_CLIENT_SECRET)
 
     - script: |
-        cd bundle_ict
         databricks bundle deploy -t uat
       displayName: 'Deploy Bundle'
       workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
