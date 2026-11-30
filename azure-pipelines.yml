@@ -48,6 +48,7 @@ stages:
         ARM_TENANT_ID: $(ARM_TENANT_ID)
 
     - script: |
+        cd bundle_ict
         databricks bundle deploy -t uat
       displayName: 'Deploy Bundle'
       env:
