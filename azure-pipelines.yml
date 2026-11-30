@@ -38,6 +38,7 @@ stages:
       displayName: 'Install Databricks CLI'
 
     - script: |
+        cd databricks-bundle
         databricks bundle validate -t uat
       displayName: 'Validate Bundle'
       env:
