@@ -33,11 +33,12 @@ stages:
       displayName: 'Install Databricks CLI'
 
     - script: |
-        echo "CLIENT_ID=${DATABRICKS_CLIENT_ID:+SET}"
-        echo "CLIENT_SECRET=${DATABRICKS_CLIENT_SECRET:+SET}"
+        databricks auth env
+        databricks current-user me
       displayName: 'Test Databricks Authentication'     
       workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
       env:
+        DATABRICKS_HOST: https://adb-5610686130851466.6.azuredatabricks.net
         DATABRICKS_CLIENT_ID: $(DATABRICKS_CLIENT_ID)
         DATABRICKS_CLIENT_SECRET: $(DATABRICKS_CLIENT_SECRET)
 
