@@ -40,7 +40,7 @@ stages:
         cd bundle_ict
         databricks bundle validate -t uat
       displayName: 'Validate Bundle'
-      workingDirectory: bundle_ict
+      workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
       env:
         DATABRICKS_HOST: $(DATABRICKS_HOST)
         DATABRICKS_CLIENT_ID: $(DATABRICKS_CLIENT_ID)
@@ -50,7 +50,7 @@ stages:
         cd bundle_ict
         databricks bundle deploy -t uat
       displayName: 'Deploy Bundle'
-      workingDirectory: bundle_ict
+      workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
       env:
         DATABRICKS_HOST: $(DATABRICKS_HOST)
         DATABRICKS_CLIENT_ID: $(DATABRICKS_CLIENT_ID)
