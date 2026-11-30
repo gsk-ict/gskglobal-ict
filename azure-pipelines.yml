@@ -1,0 +1,49 @@
+# Set Databricks host and token for authentication from variable group ADB-Dev
+
+export DATABRICKS_HOST=$(DATABRICKS_HOST)
+
+export DATABRICKS_TOKEN=$(DATABRICKS_TOKEN)
+ 
+# Check the current version of Databricks CLI
+
+current_version=$(databricks --version 2>&1)
+ 
+# Extract the version number from the string
+
+version_number=$(echo $current_version | grep -oP '(?<=v)[0-9]+\.[0-9]+\.[0-9]+')
+ 
+# Compare the version number
+
+if [ "$(printf '%s\n' "0.2.0" "$version_number" | sort -V | head -n1)" = "0.2.0" ] && [ "$version_number" != "0.2.0" ]; then
+
+  echo "Databricks CLI version is greater than 0.2.0. No need to install."
+
+else
+
+  echo "Installing Databricks CLI"
+
+  rm /usr/local/bin/databricks
+
+  curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+
+  databricks --version
+
+  echo "Completed Installing Databricks CLI"
+
+fi
+ 
+echo Starting Deployment for Databricks notebook
+
+databricks workspace import-dir --overwrite --log-level debug $(System.DefaultWorkingDirectory)/CnC-FA-ADB_CI/Publish_ADB_CnC_FA_Artifact /CnC-FA/
+ 
+echo Completed Deployment for Databricks notebook
+ 
+ 
+Create or edit the build pipeline for this YAML file, define the variable on the Variables tab.
+ See https://go.microsoft.com/fwlink/?linkid=865972 #Your build pipeline references an undefined variable named ‘DATABRICKS_TOKEN’.
+ Create or edit the build pipeline for this YAML file, define the variable on the Variables tab. 
+ See https://go.microsoft.com/fwlink/?linkid=865972 #Your build pipeline references an undefined variable named ‘databricks --version 2>&1’. 
+ Create or edit the build pipeline for this YAML file, define the variable on the Variables tab.
+ See https://go.microsoft.com/fwlink/?linkid=865972 
+ #Your build pipeline references an undefined variable named ‘echo $current_version | grep -oP '(?<=v’. Create or edit the build pipeline for this YAML file, define the variable on the Variables tab. See https://go.microsoft.com/fwlink/?linkid=865972 #Your build pipeline references an undefined variable named ‘printf '%s\n' "0.2.0" "$version_number" | sort -V | head -n1’. Create or edit the build pipeline for this YAML file, define the variable on the Variables tab. See https://go.microsoft.com/fwlink/?linkid=865972 #Your build pipeline references an undefined variable named ‘printf '%s\n' "0.2.0" "$version_number" | sort -V | head -n1’. Create or edit the build pipeline for this YAML file, define the variable on the Variables tab. See https://go.microsoft.com/fwlink/?linkid=865972 steps: - script: |        # Set Databricks host and token for authentication from variable group ADB-Dev    export DATABRICKS_HOST=$(DATABRICKS_HOST)    export DATABRICKS_TOKEN=$(DATABRICKS_TOKEN)        # Check the current version of Databricks CLI    current_version=$(databricks --version 2>&1)        # Extract the version number from the string    version_number=$(echo $current_version | grep -oP '(?<=v)[0-9]+\.[0-9]+\.[0-9]+')        # Compare the version number    if [ "$(printf '%s\n' "0.2.0" "$version_number" | sort -V | head -n1)" = "0.2.0" ] && [ "$version_number" != "0.2.0" ]; then      echo "Databricks CLI version is greater than 0.2.0. No need to install."    else      echo "Installing Databricks CLI"      rm /usr/local/bin/databricks      curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh      databricks --version      echo "Completed Installing Databricks CLI"    fi        echo Starting Deployment for Databricks notebook    databricks workspace import-dir --overwrite --log-level debug $(System.DefaultWorkingDirectory)/CnC-FA-ADB_CI/Publish_ADB_CnC_FA_Artifact /CnC-FA/        echo Completed Deployment for Databricks notebook   workingDirectory: '$(System.DefaultWorkingDirectory)/CnC-FA-ADB_CI/Publish_ADB_CnC_FA_Artifact'  
+ displayName: 'Deploy ADB Notebook CLI'
