@@ -6,10 +6,6 @@ trigger:
 pool:
   vmImage: 'ubuntu-latest'
 
-variables:
-  DATABRICKS_HOST: '$(DATABRICKS_HOST)'
-  DATABRICKS_CLIENT_ID: '$(DATABRICKS_CLIENT_ID)'
-  DATABRICKS_CLIENT_SECRET: '$(DATABRICKS_CLIENT_SECRET)'
 
 stages:
 - stage: UAT
