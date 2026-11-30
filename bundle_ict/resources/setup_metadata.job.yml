@@ -6,6 +6,10 @@ resources:
       name: ict_setup_metadata
       max_concurrent_runs: 1
 
+      # Run as the environment's service principal (var.service_principal_id, set per target in databricks.yml).
+      run_as:
+        service_principal_name: ${var.service_principal_id}
+
       # Classic job cluster (no serverless), defined once in databricks.yml (var.job_cluster).
       job_clusters:
         - job_cluster_key: setup_cluster
@@ -19,6 +23,7 @@ resources:
             base_parameters:
               catalog_name: ${var.catalog}
               group_name: ${var.group_name}
+              sp_application_id: ${var.service_principal_id}
 
         - task_key: seed_metadata
           depends_on:

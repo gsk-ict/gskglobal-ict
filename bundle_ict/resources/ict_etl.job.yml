@@ -1,10 +1,14 @@
-# ICT ETL: SAP HANA -> foundation -> trusted -> unified, config-driven from ict_metadata.etl_setup_config.
+# ICT ETL: SAP HANA -> raw -> foundation -> trusted -> unified, config-driven from metadata_ict.etl_setup_config.
 # Job parameters are passed to every task's notebook widgets.
 resources:
   jobs:
     ict_etl:
       name: ict_etl
       max_concurrent_runs: 1
+
+      # Run as the environment's service principal (var.service_principal_id, set per target in databricks.yml).
+      run_as:
+        service_principal_name: ${var.service_principal_id}
 
       parameters:
         - name: catalog
@@ -20,15 +24,22 @@ resources:
           new_cluster: ${var.job_cluster}
 
       tasks:
-        - task_key: foundation
+        - task_key: raw
           job_cluster_key: etl_cluster
           notebook_task:
-            notebook_path: ../src/Foundation/Data_Ingestion.ipynb
+            notebook_path: ../src/Raw/Data_Ingestion.ipynb
             base_parameters:
               entity_ids: "{{job.parameters.entity_id}}"
           libraries:
             - maven:
                 coordinates: com.sap.cloud.db.jdbc:ngdbc:2.23.10 # SAP HANA JDBC driver
+
+        - task_key: foundation
+          depends_on:
+            - task_key: raw
+          job_cluster_key: etl_cluster
+          notebook_task:
+            notebook_path: ../src/Foundation/Load_Foundation_Layer.ipynb
 
         - task_key: trusted
           depends_on:
