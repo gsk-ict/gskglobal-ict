@@ -41,7 +41,6 @@ stages:
       displayName: 'Validate Bundle'
       workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
       env:
-        DATABRICKS_HOST: $(DATABRICKS_HOST)
         DATABRICKS_CLIENT_ID: $(DATABRICKS_CLIENT_ID)
         DATABRICKS_CLIENT_SECRET: $(DATABRICKS_CLIENT_SECRET)
 
