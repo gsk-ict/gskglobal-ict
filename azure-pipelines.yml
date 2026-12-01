@@ -38,9 +38,11 @@ stages:
       workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
       env:
         DATABRICKS_HOST: https://adb-5610686130851466.6.azuredatabricks.net
+        DATABRICKS_AUTH_TYPE: oauth-m2m
         DATABRICKS_CLIENT_ID: $(DATABRICKS_CLIENT_ID)
-        DATABRICKS_CLIENT_SECRET: $(DATABRICKS_CLIENT_SECRET)
-
+        DATABRICKS_CLIENT_SECRET: $(DATABRICKS_CLIENT_SECRET)       
+        
+        
     - script: |
         databricks bundle deploy -t uat
       displayName: 'Deploy Bundle'
