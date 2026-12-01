@@ -33,7 +33,7 @@ stages:
       displayName: 'Install Databricks CLI'
 
     - script: |
-        echo "id length : ${DATABRICKS_CLIENT_ID}"
+        echo "id length :" ${DATABRICKS_CLIENT_ID}
         databricks auth env
         databricks current-user me
       displayName: 'Test Databricks Authentication'     
