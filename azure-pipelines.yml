@@ -33,14 +33,13 @@ stages:
       displayName: 'Install Databricks CLI'
 
     - script: |
-        databricks bundle validate -t uat
+        databricks bundle validate -t dev
       displayName: 'Validate Bundle'
       workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
       env:
-        DATABRICKS_HOST: https://adb-5610686130851466.6.azuredatabricks.net
-        DATABRICKS_AUTH_TYPE: oauth-m2m
-        DATABRICKS_CLIENT_ID: $(DATABRICKS_CLIENT_ID)
-        DATABRICKS_CLIENT_SECRET: $(DATABRICKS_CLIENT_SECRET) 
+        DATABRICKS_HOST: https://adb-7052834941273128.8.azuredatabricks.net/ 
+        DATABRICKS_TOKEN : $(dbr_token)
+
 
     - script: |
         databricks bundle deploy -t uat
