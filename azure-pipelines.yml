@@ -11,5 +11,5 @@ steps:
   - checkout: self
     
   - publish: '$(System.DefaultWorkingDirectory)/bundle_ict'
-    artifact : bundle-ict
+    artifact : Publish_ICT_ADB_Artifact
     displayName: "Publish bundle artifact"
