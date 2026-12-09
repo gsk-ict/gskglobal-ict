@@ -34,7 +34,8 @@ targets:
 
     workspace:
       host: https://adb-7052834941273128.8.azuredatabricks.net
-      root_path: /Shared/.bundle/${bundle.name}/${bundle.target}/${workspace.current_user.userName}
+      root_path: /Shared/ICT_ADB/${bundle.name}/${bundle.target}/${workspace.current_user.userName}
+      file_path: /Workspace/ICT_ADB
 
     variables:
       catalog: ent_gf_dev
