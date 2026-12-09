@@ -26,12 +26,23 @@ resources:
             spark_env_vars:
               PYSPARK_PYTHON: /databricks/python3/bin/python3
 
+            custom_tags:
+              Data Domain Name: "ICT Data Foundation for Analytics and AI"
+              TechnicalOwner: "bg147314"
+              UseCase: "ictai"
+              Node: "ent"
+              UseCaseOwner: "bg147314"
+              BusinessOwner: "wk148170"
+              ResourceBusinessUnit: "ent"
+
       tasks:
         - task_key: ddl
+
           job_cluster_key: setup_cluster
 
           notebook_task:
             notebook_path: ../src/Utilities/DDL_Notebook.ipynb
+
             base_parameters:
               catalog_name: ${var.catalog}
               group_name: ${var.group_name}
@@ -46,5 +57,6 @@ resources:
 
           notebook_task:
             notebook_path: ../src/Utilities/Seed_Metadata.ipynb
+
             base_parameters:
               catalog_name: ${var.catalog}
