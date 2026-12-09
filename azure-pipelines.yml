@@ -39,13 +39,3 @@ stages:
       env:
         DATABRICKS_HOST: https://adb-7052834941273128.8.azuredatabricks.net/ 
         DATABRICKS_TOKEN : $(dbr_token)
-
-
-    - script: |
-        databricks bundle deploy -t uat
-      displayName: 'Deploy Bundle'
-      workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
-      env:
-        DATABRICKS_HOST: $(DATABRICKS_HOST)
-        DATABRICKS_CLIENT_ID: $(DATABRICKS_CLIENT_ID)
-        DATABRICKS_CLIENT_SECRET: $(DATABRICKS_CLIENT_SECRET)
