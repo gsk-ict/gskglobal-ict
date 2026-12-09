@@ -1,59 +1,40 @@
-# Declarative Automation Bundle configuration, more info here: https://docs.databricks.com/en/dev-tools/bundles/settings.html
 bundle:
-  name: "bundle_ict"
+  name: bundle_ict
 
 include:
   - resources/*.yml
   - resources/*/*.yml
 
-# Environment-specific settings, passed to notebooks as job parameters
 variables:
   catalog:
     description: Unity Catalog catalog for this environment
     default: ent_gf_dev
+
   secret_scope:
     description: Key Vault-backed secret scope holding the SAP HANA connection secrets
     default: coentictaius6kvdevtst01
+
   group_name:
-    description: AD group granted schema access (CREATE TABLE, USE SCHEMA) by DDL_Notebook
+    description: AD group granted schema access (CREATE TABLE, USE SCHEMA)
     default: AZC-ENT-ICT-US6-CODEORANGE-DEVTEST-COMPUTEOWNER
+
   service_principal_id:
     description: Application (client) ID of the service principal the bundle resources run as
     default: 2810b3c8-684a-4b45-bfa1-c43ce9ce09f0
+
   policy_id:
-    description: Job Compute cluster policy ID in this workspace; run_as SP needs CAN_USE on it
+    description: Job compute cluster policy ID
     default: C963295C07000519
-  job_cluster:
-    description: Classic job cluster shared by all bundle jobs (based on co-ent-ictai-us6-etl-uc-cluster-devtst01)
-    type: complex
-    default:
-      policy_id: ${var.policy_id}
-      spark_version: 16.4.x-scala2.12
-      node_type_id: Standard_DS3_v2
-      driver_node_type_id: Standard_DS3_v2
-      num_workers: 1
-      data_security_mode: SINGLE_USER # dedicated access mode: runs as the job's run_as principal
-      azure_attributes:
-        availability: ON_DEMAND_AZURE
-        first_on_demand: 1
-      spark_env_vars:
-        PYSPARK_PYTHON: /databricks/python3/bin/python3
-      custom_tags:
-        Data Domain Name: ICT Data Foundation for Analytics and AI
-        TechnicalOwner: bg147314
-        UseCase: ictai
-        Node: ent
-        UseCaseOwner: bg147314
-        BusinessOwner: wk148170
-        ResourceBusinessUnit: ent
 
 targets:
-  # The 'dev' target, for development purposes. This target is the default.
+
   dev:
     mode: development
     default: true
+
     workspace:
       host: https://adb-7052834941273128.8.azuredatabricks.net
+
     variables:
       catalog: ent_gf_dev
       secret_scope: coentictaius6kvdevtst01
@@ -61,36 +42,36 @@ targets:
       service_principal_id: 2810b3c8-684a-4b45-bfa1-c43ce9ce09f0
       policy_id: C963295C07000519
 
-  # The 'uat' target, used for user acceptance testing in the UAT workspace.
   uat:
     mode: production
+
     workspace:
       host: https://adb-5610686130851466.6.azuredatabricks.net
       root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+
     run_as:
       service_principal_name: ${var.service_principal_id}
+
     variables:
-      # TODO: replace with the UAT catalog, Key Vault secret scope, AD group and service principal
       catalog: ent_gf_uat
       secret_scope: coentictaius6kvuat01
       group_name: AZC-ENT-ICT-US6-CODEORANGE-UAT-COMPUTEOWNER
       service_principal_id: 742d903a-b460-456d-8f8c-4ad437884cee
-      policy_id: C963295C07001322 # TODO: Job Compute policy ID in the UAT workspace
+      policy_id: C963295C07001322
 
-  # The 'prod' target, used for production deployment.
   prod:
     mode: production
+
     workspace:
       host: https://adb-5201364130523724.4.azuredatabricks.net
-      # We always use /Users/debolina.x.majumder@gsk.com for all resources to make sure we only have a single copy.
       root_path: /Users/debolina.x.majumder@gsk.com/.bundle/${bundle.name}/${bundle.target}
+
     run_as:
-      # Runs as the production service principal, see https://docs.databricks.com/dev-tools/bundles/permissions.html.
       service_principal_name: ${var.service_principal_id}
+
     variables:
-      # TODO: replace with the production catalog, Key Vault secret scope, AD group and service principal
       catalog: ent_gf_prod
       secret_scope: coentictaius6kvprod01
       group_name: AZC-ENT-ICT-US6-CODEORANGE-PROD-COMPUTEOWNER
       service_principal_id: 6fd21481-5265-4694-bb5a-33590b277854
-      policy_id: C963295C07002154 # TODO: Job Compute policy ID in the prod workspace
+      policy_id: C963295C07002154
