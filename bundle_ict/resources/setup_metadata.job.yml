@@ -1,23 +1,35 @@
-# One-time environment setup: creates schemas, grants and metadata tables (DDL_Notebook),
-# then seeds the metadata tables (Seed_Metadata). Run manually once per environment.
 resources:
   jobs:
     setup_metadata:
       name: ict_setup_metadata
+
       max_concurrent_runs: 1
 
-      # Run as the environment's service principal (var.service_principal_id, set per target in databricks.yml).
       run_as:
         service_principal_name: ${var.service_principal_id}
 
-      # Classic job cluster (no serverless), defined once in databricks.yml (var.job_cluster).
       job_clusters:
         - job_cluster_key: setup_cluster
-          new_cluster: ${var.job_cluster}
+
+          new_cluster:
+            policy_id: ${var.policy_id}
+            spark_version: "16.4.x-scala2.12"
+            node_type_id: "Standard_DS3_v2"
+            driver_node_type_id: "Standard_DS3_v2"
+            num_workers: 1
+            data_security_mode: SINGLE_USER
+
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+              first_on_demand: 1
+
+            spark_env_vars:
+              PYSPARK_PYTHON: /databricks/python3/bin/python3
 
       tasks:
         - task_key: ddl
           job_cluster_key: setup_cluster
+
           notebook_task:
             notebook_path: ../src/Utilities/DDL_Notebook.ipynb
             base_parameters:
@@ -26,9 +38,12 @@ resources:
               sp_application_id: ${var.service_principal_id}
 
         - task_key: seed_metadata
+
           depends_on:
             - task_key: ddl
+
           job_cluster_key: setup_cluster
+
           notebook_task:
             notebook_path: ../src/Utilities/Seed_Metadata.ipynb
             base_parameters:
