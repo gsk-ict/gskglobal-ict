@@ -36,11 +36,23 @@ resources:
             spark_env_vars:
               PYSPARK_PYTHON: /databricks/python3/bin/python3
 
+            custom_tags:
+              Data Domain Name: "ICT Data Foundation for Analytics and AI"
+              TechnicalOwner: "bg147314"
+              UseCase: "ictai"
+              Node: "ent"
+              UseCaseOwner: "bg147314"
+              BusinessOwner: "wk148170"
+              ResourceBusinessUnit: "ent"
+
       tasks:
         - task_key: raw
+
           job_cluster_key: etl_cluster
+
           notebook_task:
             notebook_path: ../src/Raw/Data_Ingestion.ipynb
+
             base_parameters:
               entity_ids: "{{job.parameters.entity_id}}"
 
@@ -49,22 +61,31 @@ resources:
                 coordinates: com.sap.cloud.db.jdbc:ngdbc:2.23.10
 
         - task_key: foundation
+
           depends_on:
             - task_key: raw
+
           job_cluster_key: etl_cluster
+
           notebook_task:
             notebook_path: ../src/Foundation/Load_Foundation_Layer.ipynb
 
         - task_key: trusted
+
           depends_on:
             - task_key: foundation
+
           job_cluster_key: etl_cluster
+
           notebook_task:
             notebook_path: ../src/Trusted/Load_Trusted_Layer.ipynb
 
         - task_key: unified
+
           depends_on:
             - task_key: trusted
+
           job_cluster_key: etl_cluster
+
           notebook_task:
             notebook_path: ../src/Unified/Load_Unified_Layer.ipynb
