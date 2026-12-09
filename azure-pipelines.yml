@@ -7,35 +7,9 @@ pool:
   vmImage: 'ubuntu-latest'
 
 
-stages:
-- stage: UAT
-  displayName: 'Deploy to UAT'
-
-  jobs:
-  - job: DeployUAT
-
-    steps:
-    - checkout: self
-    - script: |
-        echo "Current directory:"
-        pwd
-
-        echo "Files:"
-        ls -la
-
-        echo "Looking for databricks.yml..."
-        find . -name "databricks.yml"
-      displayName: "Debug Bundle Location"
-
-    - script: |
-        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
-        databricks version
-      displayName: 'Install Databricks CLI'
-
-    - script: |
-        databricks bundle validate -t dev
-      displayName: 'Validate Bundle'
-      workingDirectory: '$(System.DefaultWorkingDirectory)/bundle_ict'
-      env:
-        DATABRICKS_HOST: https://adb-7052834941273128.8.azuredatabricks.net/ 
-        DATABRICKS_TOKEN : $(dbr_token)
+steps:
+  - checkout: self
+    
+  - publish: '$(System.DefaultWorkingDirectory)/bundle_ict'
+    artifact : bundle-ict
+    displayName: "Publish bundle artifact"
